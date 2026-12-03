@@ -41,7 +41,15 @@ Abra la URL que imprime Vite (habitualmente `http://localhost:5173`). La pantall
 | `backend/` | `./mvnw -B -ntp package` | Pruebas HTTP y JAR ejecutable en `target/`. |
 | `frontend/` | `npm ci`; `npm run typecheck`; `npm run lint`; `npm test`; `npm run build` | Instalación desde el lockfile, tipos, lint, pruebas y compilación en `dist/`. |
 
-GitHub Actions ejecuta estas comprobaciones en los pull requests y habilita la prueba de migraciones y permisos contra PostgreSQL aislado. Sin `ARETE_TEST_POSTGRES_PORT`, Maven omite esa prueba de integración, pero ejecuta las pruebas HTTP y de configuración.
+El [flujo de GitHub Actions](.github/workflows/checks.yml) ejecuta las comprobaciones en cada pull request. El trabajo `backend` usa un PostgreSQL 17 desechable y credenciales ficticias; el flujo no utiliza correo real ni secretos de producción.
+
+Para reproducir también la prueba de migraciones y permisos, siga el [procedimiento con PostgreSQL 17 aislado](docs/PERSISTENCE.md#comprobar-antes-de-habilitar-un-entorno). Sin `ARETE_TEST_POSTGRES_PORT`, Maven omite esa prueba de integración, pero ejecuta las pruebas HTTP y de configuración.
+
+## Trazabilidad de las entregas
+
+1. Identifique la incidencia de Jira en el nombre de la rama (por ejemplo, `docs/arete-13-ci-traceability`) y en los mensajes de commit (por ejemplo, `docs: document CI and delivery traceability (ARETE-13)`).
+2. Incluya la clave en el título del pull request (por ejemplo, `ARETE-13: Document CI and delivery traceability`) y enlace la incidencia en la descripción. Registre en Jira el enlace al PR y el estado real de la entrega.
+3. Antes de integrar en `main`, compruebe los resultados de `backend` y `frontend` en el PR y obtenga la aprobación humana. Un resultado verde no sustituye esa aprobación.
 
 ## Estructura
 
