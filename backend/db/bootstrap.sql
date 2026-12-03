@@ -1,0 +1,6 @@
+CREATE ROLE arete_migrator LOGIN;
+CREATE ROLE arete_app LOGIN;
+CREATE SCHEMA arete;
+REVOKE ALL ON SCHEMA arete FROM PUBLIC;
+GRANT USAGE ON SCHEMA arete TO arete_migrator WITH GRANT OPTION;
+GRANT CREATE ON SCHEMA arete TO arete_migrator;

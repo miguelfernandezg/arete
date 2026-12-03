@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: 'jdbc:postgresql://${ARETE_DB_HOST}:${ARETE_DB_PORT:5432}/${ARETE_DB_NAME:postgres}?sslmode=verify-full&sslrootcert=${ARETE_DB_CA_CERT}&currentSchema=arete'
+    username: ${ARETE_DB_USER}
+    password: ${ARETE_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 0
+  flyway:
+    url: ${spring.datasource.url}
+    user: ${ARETE_MIGRATOR_USER}
+    password: ${ARETE_MIGRATOR_PASSWORD}
+    schemas: arete
+    default-schema: arete
+    create-schemas: false
+    clean-disabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_schema: arete

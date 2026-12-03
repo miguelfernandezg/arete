@@ -9,6 +9,20 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    # PostgreSQL aislado para las pruebas de migraciones y permisos.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: arete_test
+          POSTGRES_PASSWORD: fake_admin_password
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: backend
@@ -19,6 +33,8 @@ jobs:
           distribution: temurin
           java-version: '25'
       - run: ./mvnw -B -ntp package
+        env:
+          ARETE_TEST_POSTGRES_PORT: ${{ job.services.postgres.ports[5432] }}
 
   frontend:
     runs-on: ubuntu-latest

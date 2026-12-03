@@ -1,6 +1,6 @@
 # Areté
 
-Areté es una aplicación web de seguimiento de entrenamiento, nutrición, descanso y progreso. Esta base permite ejecutar y comprobar las dos aplicaciones sin credenciales ni servicios externos. La persistencia y la autenticación no forman parte de esta inicialización.
+Areté es una aplicación web de seguimiento de entrenamiento, nutrición, descanso y progreso. El arranque básico no requiere credenciales ni servicios externos. La persistencia se habilita con el perfil `postgres`; la autenticación aún no está integrada.
 
 ## Requisitos
 
@@ -22,6 +22,8 @@ En Windows PowerShell, sustituya `./mvnw` por `.\mvnw.cmd`. Compruebe `http://lo
 
 Para consultar OpenAPI en desarrollo, arranque con `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev`. El documento JSON está en `http://localhost:8080/v3/api-docs` y Swagger UI en `http://localhost:8080/swagger-ui.html`. Ambos están desactivados por defecto; no use el perfil `dev` en un despliegue público.
 
+Para utilizar PostgreSQL (Supabase o una instancia aislada), siga la [guía de persistencia](docs/PERSISTENCE.md).
+
 **Frontend**
 
 ```sh
@@ -39,7 +41,7 @@ Abra la URL que imprime Vite (habitualmente `http://localhost:5173`). La pantall
 | `backend/` | `./mvnw -B -ntp package` | Pruebas HTTP y JAR ejecutable en `target/`. |
 | `frontend/` | `npm ci`; `npm run typecheck`; `npm run lint`; `npm test`; `npm run build` | Instalación desde el lockfile, tipos, lint, pruebas y compilación en `dist/`. |
 
-GitHub Actions ejecuta estas comprobaciones en los pull requests. Todavía no existen migraciones; no se necesita una base de datos para esta base.
+GitHub Actions ejecuta estas comprobaciones en los pull requests y habilita la prueba de migraciones y permisos contra PostgreSQL aislado. Sin `ARETE_TEST_POSTGRES_PORT`, Maven omite esa prueba de integración, pero ejecuta las pruebas HTTP y de configuración.
 
 ## Estructura
 
