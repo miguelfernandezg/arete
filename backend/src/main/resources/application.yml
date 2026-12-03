@@ -1,0 +1,14 @@
+spring:
+  mvc:
+    problemdetails:
+      enabled: true
+  web:
+    resources:
+      # Do not expose Swagger UI through Boot's fallback /webjars/** mapping.
+      add-mappings: false
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
