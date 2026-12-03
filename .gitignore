@@ -1,0 +1,9 @@
+/.atl/
+/.pi/
+/odd/
+/backend/target/
+
+.env
+.env.*
+!.env.example
+!.env.*.example
